@@ -109,7 +109,7 @@ const CATEGORIES = [
         note: "UK chain. Familiar processes for UK expats — similar consultation style and record-keeping.",
       },
     ],
-    tip: "Register your pet with Dubai Municipality (DM) within 30 days of arrival — this is a legal requirement. Annual renewal costs around AED 100–200 per pet.",
+    tip: "Ask a licensed Dubai vet clinic what pet registration currently applies. Dubai Municipality's Veterinary Services Section is the responsible body.",
   },
   {
     title: "Academic Tutors",

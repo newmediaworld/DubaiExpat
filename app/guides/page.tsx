@@ -62,7 +62,7 @@ const CLUSTERS: { name: string; guides: Guide[] }[] = [
         cluster: "Pets",
         title: "Pet Relocation UK to Dubai",
         blurb:
-          "UAE import permit, the vaccinations actually required, breed restrictions, approved vets and what it costs to move a dog or cat to the UAE.",
+          "The MOCCAE import permit, UK export health certificate 3926, the vaccinations it lists, breed restrictions and the steps to take a dog or cat to Dubai.",
       },
     ],
   },

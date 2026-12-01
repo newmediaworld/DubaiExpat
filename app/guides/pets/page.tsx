@@ -1,17 +1,24 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import type { Metadata } from "next";
 import SchemaJsonLd from "@/components/SchemaJsonLd";
 import RelatedGuides from "@/components/RelatedGuides";
 import { pageMetadata } from "@/lib/metadata";
+
+const PAGE_TITLE = "Taking a Dog or Cat to Dubai from the UK: Permit, Certificate and Steps (2026)";
+const PAGE_DESCRIPTION =
+  "Taking a dog or cat to Dubai from the UK in 2026: the MOCCAE import permit, UK export health certificate 3926, vaccinations, breed restrictions and the steps.";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Cost to Fly a Dog to Dubai from the UK 2026: £800-£2,500",
-  description: "What it costs to fly a dog or cat from the UK to Dubai in 2026: £800-£2,500 all-in, the MOCCAE import permit, the vaccinations required and the real timeline.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   path: "/guides/pets",
 });
 // Bumped whenever this page is materially corrected, so the correction carries a
 // freshness signal rather than advertising the original publish date.
-const UPDATED_AT = "2026-09-17";
+const UPDATED_AT = "2026-12-01";
+const UPDATED_AT_LABEL = "1 December 2026";
 const SCHEMA_URL = "https://www.dubaiexpat.co.uk/guides/pets";
 const BREADCRUMBS = [
   { name: "Home", url: "https://www.dubaiexpat.co.uk/" },
@@ -19,42 +26,183 @@ const BREADCRUMBS = [
   { name: "Pets", url: SCHEMA_URL },
 ];
 
-const RELATED = [
-  { title: "Renting in Dubai as a UK Expat", href: "/guides/housing", description: "Pet-friendly buildings and neighbourhoods" },
-  { title: "UK to Dubai Removals & Shipping", href: "/guides/removals", description: "Coordinating pet move with household shipment" },
-  { title: "Dubai Expat Community", href: "/guides/community", description: "Vet recommendations and pet groups" },
-  { title: "Dubai Visa & Residency", href: "/guides/visa-residency", description: "Pet import permits tied to residency status" },
+// The full, source-linked guide. Every factual statement on this page is taken
+// from it — if the article is corrected, correct this page to match.
+const FULL_GUIDE = "/articles/pet-relocation-dubai-uk-both-ways";
+
+// Official sources, identical to those cited in the full guide.
+const SRC = {
+  ehcPage:
+    "https://www.gov.uk/export-health-certificates/export-cats-and-dogs-to-the-united-arab-emirates-uae-certificate-3926",
+  ehcSpecimen:
+    "https://assets.publishing.service.gov.uk/media/683dc4bea9b2749a8095e084/3926EHC_V8_FF.pdf",
+  ehcNotes:
+    "https://assets.publishing.service.gov.uk/media/653bb441d10f35000d9a6ab3/3926NFG.pdf",
+  moccae:
+    "https://www.moccae.gov.ae/en/our-services/servicedirectory.aspx?mainCategory=274#page=1",
+  nonEu: "https://www.gov.uk/taking-your-pet-abroad/travelling-to-a-noneu-country",
+  gbRabies: "https://www.gov.uk/bring-pet-to-great-britain/rabies-vaccination-and-boosters",
+  gbOverview: "https://www.gov.uk/bring-pet-to-great-britain",
+  gbBanned: "https://www.gov.uk/control-dog-public/banned-dogs",
+  emiratesFaq:
+    "https://www.emirates.com/uk/english/help/faqs/what-are-the-rules-and-charges-for-travelling-with-animals/",
+  skycargoLeaflet:
+    "https://www.skycargo.com/media/mwudvi4d/3502_eksc-emiratespets_leaflet_updates_v2.pdf",
+  dubaiAirports: "https://dubaiairports.ae/information/arrivals-prohibited-items",
+  dmVet: "https://www.dm.gov.ae/municipality-business/veterinary-services-section/",
+};
+
+const OFFICIAL_SOURCES = [
+  { label: "GOV.UK: Export cats and dogs to the United Arab Emirates (certificate 3926)", href: SRC.ehcPage },
+  { label: "Specimen export health certificate 3926EHC, version 8 (PDF)", href: SRC.ehcSpecimen },
+  { label: "APHA notes for guidance for certificate 3926 (PDF)", href: SRC.ehcNotes },
+  { label: "MOCCAE service directory (import permit)", href: SRC.moccae },
+  { label: "GOV.UK: Taking your pet abroad, travelling to a non-EU country", href: SRC.nonEu },
+  { label: "GOV.UK: Bringing your pet to Great Britain", href: SRC.gbOverview },
+  { label: "GOV.UK: Rabies vaccination and boosters", href: SRC.gbRabies },
+  { label: "GOV.UK: Banned dogs", href: SRC.gbBanned },
+  { label: "Emirates: rules and charges for travelling with animals", href: SRC.emiratesFaq },
+  { label: "Emirates SkyCargo: Emirates Pets leaflet (PDF)", href: SRC.skycargoLeaflet },
+  { label: "Dubai Airports: restricted and prohibited items on arrival", href: SRC.dubaiAirports },
+  { label: "Dubai Municipality: Veterinary Services Section", href: SRC.dmVet },
 ];
 
-const PARTNERS = [
+const extLink = (href: string, text: string): ReactNode => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="font-medium text-[#0A1628] underline decoration-[#C9A84C] underline-offset-2 hover:text-[#C9A84C]"
+  >
+    {text}
+  </a>
+);
+
+const RELATED = [
+  { title: "Renting in Dubai as a UK Expat", href: "/guides/housing", description: "Confirm your tenancy allows pets before you sign" },
+  { title: "UK to Dubai Removals & Shipping", href: "/guides/removals", description: "Coordinating pet move with household shipment" },
+  { title: "Dubai Expat Community", href: "/guides/community", description: "Expat groups and community life" },
+  { title: "Dubai Visa & Residency", href: "/guides/visa-residency", description: "Residency basics for UK expats" },
+];
+
+// Plain editorial links, not affiliate links. Descriptions are deliberately
+// limited to what we can stand behind: we do not rank or recommend firms.
+const PARTNERS: { name: string; url: string; description: string; badge: string | null }[] = [
   {
     name: "PetAir UK",
     url: "https://www.petairuk.com",
     description:
-      "One of the UK's most experienced pet relocation specialists, handling door-to-door moves to Dubai and the UAE including all documentation, CITES permits and approved airline booking.",
-    badge: "Most Popular",
+      "UK pet transport company. Ask for a written, itemised quote for the UAE and who the official vet signing the certificate will be.",
+    badge: null,
   },
   {
     name: "Happy Tails Travel",
     url: "https://www.happytailstravel.co.uk",
     description:
-      "Specialist in Middle East pet relocation. Offers a fully managed service covering the vaccination schedule, import permit, health certificate and cargo travel arrangements.",
-    badge: "Recommended",
+      "UK pet travel company. Ask for a written, itemised quote for the UAE and whether they advise on the return leg as well.",
+    badge: null,
   },
   {
     name: "Global Paws",
     url: "https://www.globalpaws.co.uk",
     description:
-      "Award-winning pet travel company with extensive UAE experience. Particularly strong on exotic breeds and larger dogs. Offers a free initial consultation.",
+      "UK pet travel company. Ask for a written, itemised quote for the UAE and who the official vet signing the certificate will be.",
     badge: null,
   },
   {
     name: "Pet Relocators",
     url: "https://www.petrelocators.co.uk",
     description:
-      "Specialist pet freight and relocation company covering the UAE. Handles all MOCCAE import permits and offers a transparent, itemised quote.",
+      "UK pet relocation company. Ask for a written, itemised quote for the UAE and whether they advise on the return leg as well.",
     badge: null,
   },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Microchip",
+    timing: "Recorded on the certificate",
+    content:
+      "The certificate records the microchip number, the date it was implanted and the implantation site. APHA's notes say the chip should normally comply with ISO Standard 11784 or Annex A to ISO Standard 11785. A different type needs prior notification, and the owner or agent is then responsible for making sure a suitable reader is available at the point of entry. If your pet has an older chip, ask your vet which standard it meets.",
+  },
+  {
+    step: "02",
+    title: "Rabies Vaccination",
+    timing: "First vaccination more than 21 days before export",
+    content:
+      "The certificate states that the initial rabies vaccination must be given more than 21 days before export, and that the animal must be at least 12 weeks old when vaccinated. The vaccine type, batch number and manufacturer are entered on the certificate, so keep the vaccination record.",
+  },
+  {
+    step: "03",
+    title: "The Other Vaccinations",
+    timing: "Most recent vaccination within 12 months of export",
+    content:
+      "The certificate has entries for canine distemper, canine parvovirus, infectious canine hepatitis and leptospirosis for dogs, and for feline panleukopenia, feline rhinotracheitis and feline calicivirus for cats, as well as rabies for both. APHA's notes say a primary course must be completed in line with the manufacturer's instructions and that, in essence, the most recent vaccination should have been within 12 months of export. That applies to every vaccination listed on the certificate, rabies included, whatever the vaccine's own licensed interval, so a pet on a three-year rabies vaccine given more than 12 months ago should be discussed with the official vet early.",
+  },
+  {
+    step: "04",
+    title: "Parasite Treatment",
+    timing: "Less than 14 days before shipping",
+    content:
+      "The official vet certifies that the animal was treated for external parasites, using fipronil or permethrin, and for internal parasites, using a product containing praziquantel. Each treatment must be given less than 14 days before shipping.",
+  },
+  {
+    step: "05",
+    title: "Age and Final Examination",
+    timing: "Within 24 hours of export",
+    content:
+      "The animal must be at least 15 weeks old at the time of export. The official vet examines it within 24 hours of export and certifies that it is free from clinical signs of infectious or contagious disease and fit to travel. The certificate is valid for 10 days.",
+  },
+  {
+    step: "06",
+    title: "MOCCAE Import Permit",
+    timing: "Before the official vet's final appointment",
+    content:
+      "APHA's notes state that an import permit is required from MOCCAE, and the permit number is entered on the certificate, so the permit has to exist before the official vet's final appointment. APHA's notes point exporters to MOCCAE's service directory for the permit. MOCCAE sets any permit fee, how long the permit stays valid, and any limit on the number of pets one person may import. We could not open MOCCAE's service page directly when preparing this guide and so do not quote those figures. Read them on the service page before you book, and check the validity dates on the permit itself against your flight.",
+  },
+];
+
+const COST_ROWS: [string, string, ReactNode][] = [
+  ["Microchip, if not already done", "Your vet practice", "Written quote from the practice"],
+  ["Rabies and other vaccinations", "Your vet practice", "Written quote from the practice"],
+  ["Parasite treatments", "Your vet practice", "Depends on product and the animal's weight"],
+  [
+    "Official vet's fee for completing certificate 3926",
+    "The practice",
+    "Written quote; ask what the appointment within 24 hours of export costs",
+  ],
+  [
+    "Government fee for the certificate",
+    "APHA",
+    <>Not stated on {extLink(SRC.ehcPage, "GOV.UK's certificate page")}; ask your official vet</>,
+  ],
+  ["MOCCAE import permit", "MOCCAE", extLink(SRC.moccae, "MOCCAE's service directory")],
+  [
+    "Any charges on arrival in the UAE",
+    "The UAE authorities",
+    "We could not confirm these from an official source; ask MOCCAE or your cargo agent before you book",
+  ],
+  ["Travel crate", "Retailer or agent", "Must meet the airline's IATA requirements"],
+  ["Air freight", "The airline's cargo arm", "Written quote; depends on crate size and weight"],
+  ["Relocation agent's service fee, if you use one", "The agent", "Written, itemised quote"],
+];
+
+// From version 8 of export health certificate 3926, as given in the full guide.
+const RESTRICTED_BREEDS = [
+  "Pit Bull Terrier and American Pit Bull Terrier",
+  "Staffordshire Bull Terrier, American Staffordshire Terrier and American Bully",
+  "Japanese Tosa (Tosa Inu, Tosa Fighting Dog)",
+  "Argentinean Fighting Dog (Dogo Argentino, Argentinean Mastiff)",
+  "Brazilian Fighting Dog (Fila Brasileiro, Brazilian Mastiff)",
+  "Tibetan Mastiff",
+  "Neapolitan Mastiff",
+  "French Mastiff (Dogue de Bordeaux)",
+  "Boerboel",
+  "Bullmastiff",
+  "Cane Corso (Italian Mastiff)",
+  "Presa Canario (Canary Mastiff)",
+  "Bully Kutta (Alangu Mastiff, Indian Mastiff)",
 ];
 
 export default function PetsGuidePage() {
@@ -62,8 +210,8 @@ export default function PetsGuidePage() {
     <div className="min-h-screen bg-zinc-50 text-slate-900">
       <SchemaJsonLd
         type="Article"
-        title="Cost to Fly a Dog to Dubai from the UK 2026: £800-£2,500"
-        description="What it costs to fly a dog or cat from the UK to Dubai in 2026: £800-£2,500 all-in, the MOCCAE import permit, the vaccinations required and the real timeline."
+        title={PAGE_TITLE}
+        description={PAGE_DESCRIPTION}
         url={SCHEMA_URL}
         dateModified={UPDATED_AT}
         breadcrumbs={BREADCRUMBS}
@@ -99,15 +247,16 @@ export default function PetsGuidePage() {
                 Pets &amp; Animal Relocation
               </div>
               <h1 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl leading-tight max-w-3xl">
-                Bringing Your Pet to Dubai from the UK
+                Taking a Dog or Cat to Dubai from the UK: Permit, Certificate and Steps
               </h1>
               <p className="mt-4 max-w-2xl text-slate-200 leading-relaxed text-base sm:text-lg">
-                The UAE has strict pet import rules, but for a pet travelling from the UK the paperwork is more manageable than most people fear — the binding constraint is usually the airline booking and the vaccination schedule, not a long mandatory waiting period. Allow around six to eight weeks if your pet&apos;s vaccinations are already in order, and longer if they are not. This guide covers what is actually required.
+                Two documents carry the move: an import permit issued by the UAE&apos;s Ministry of Climate Change and Environment (MOCCAE), and the UK&apos;s export health certificate 3926, signed by an official vet. This page sets out what a UK official vet has to certify before a dog or cat leaves for the UAE, taken from the certificate and APHA&apos;s notes for guidance.
               </p>
+              <p className="mt-3 text-xs text-slate-300">Last updated: {UPDATED_AT_LABEL}</p>
               <div className="mt-6 grid grid-cols-3 gap-4 text-center">
                 {[
-                  { label: "Typical Timeline", value: "6–8 weeks" },
-                  { label: "Approx. Total Cost", value: "£800–£2,500" },
+                  { label: "Certificate Validity", value: "10 days" },
+                  { label: "Minimum Age at Export", value: "15 weeks" },
                   { label: "Process Steps", value: "6 key steps" },
                 ].map((stat) => (
                   <div key={stat.label} className="rounded-xl bg-white/10 p-3">
@@ -119,11 +268,29 @@ export default function PetsGuidePage() {
             </div>
           </section>
 
+          {/* Full guide link */}
+          <section className="rounded-2xl border border-[#C9A84C]/60 bg-white p-6 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A84C]">
+              Full guide, both directions
+            </p>
+            <h2 className="mt-2 text-xl font-bold text-[#0A1628]">
+              <Link href={FULL_GUIDE} className="hover:text-[#C9A84C]">
+                Pet relocation to Dubai from the UK, and bringing your pet home again →
+              </Link>
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              This page is the outbound summary. The full guide links every rule to its official source and also covers the return leg: GOV.UK&apos;s rules for bringing the same pet back to Great Britain, where the UAE is a listed country.
+            </p>
+          </section>
+
           {/* Warning box */}
           <section className="rounded-2xl border-l-4 border-[#C9A84C] bg-amber-50 p-6">
             <h2 className="font-semibold text-[#0A1628]">Check the vaccination record first</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              The UAE does not impose a multi-month waiting period on pets travelling from the UK, and there is no mandatory post-vaccination quarantine. What catches UK families out is the vaccination record itself: the UAE requires more than a rabies jab, the microchip must pre-date the rabies vaccination, and an out-of-date booster resets your timeline. Pull your pet&apos;s vaccination card out and check it against the list below before you book anything.
+              Pull out your pet&apos;s vaccination card before you price a single flight. The UAE certificate records the date of the microchip alongside the vaccination dates, and it covers a wider set of vaccinations than rabies alone (see step 3). For the eventual return to Great Britain, GOV.UK says a pet must be microchipped {extLink(SRC.gbRabies, "before, or at the same time as, its rabies vaccination")}, and that a missed booster means restarting the vaccinations, so keep rabies cover continuous from the start.
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-slate-600">
+              We&apos;re expats, not vets or licensed pet shippers. Import and export rules change, and an error can mean quarantine or a refused entry. Treat this page as a briefing, and confirm your own pet&apos;s position with an official vet and with MOCCAE before you book.
             </p>
           </section>
 
@@ -133,61 +300,21 @@ export default function PetsGuidePage() {
               The 6-Step Process: UK to Dubai
             </h2>
             <p className="text-slate-600 leading-relaxed">
-              The UAE Ministry of Climate Change and Environment (MOCCAE) governs all pet imports. The requirements below apply to dogs and cats travelling from the UK. Other animals have different — often stricter — requirements.
+              The UAE&apos;s import conditions are set by its Ministry of Climate Change and Environment (MOCCAE). The steps below are taken from the UK&apos;s {extLink(SRC.ehcPage, "export health certificate 3926, “Export cats and dogs to the United Arab Emirates”")}, its {extLink(SRC.ehcSpecimen, "specimen certificate (version 8)")} and APHA&apos;s {extLink(SRC.ehcNotes, "notes for guidance")}, as they stood in November 2026. They apply to dogs and cats exported from the UK.
+            </p>
+            <p className="text-slate-600 leading-relaxed">
+              One caution from APHA&apos;s own notes: the certificate reflects the information available when it was agreed and &ldquo;may not necessarily comply fully with the requirements of the importing country&rdquo;. Checking it against your import permit is the exporter&apos;s responsibility. In practice that means reading the conditions printed on your MOCCAE permit and raising any difference with your official vet.
             </p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
               <p className="text-sm font-semibold text-[#0A1628]">
-                No rabies blood test is required from the UK
+                Rabies blood test: no entry on certificate 3926
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                MOCCAE requires a rabies antibody titre test only for pets coming from countries outside its low-risk list. The United Kingdom is on that list, along with Ireland, most of the EU, Australia, New Zealand, Japan, Singapore and Hong Kong. If your pet is travelling from the UK you do not need the blood test, and there is no associated waiting period. If you are moving to Dubai from somewhere else — or your pet will spend time in a non-listed country en route — check the current list before you plan, because the test must be taken at least 21 days after the rabies vaccination and is valid for 12 months.
+                Certificate 3926 has no entry for a rabies antibody blood test. The official vet instead certifies that the United Kingdom is free of rabies under the World Organisation for Animal Health code. That describes a pet exported from the UK on this certificate. If your pet has recently lived in another country, or the conditions on your permit say something different, MOCCAE&apos;s conditions are the ones that count.
               </p>
             </div>
 
-            {[
-              {
-                step: "01",
-                title: "Microchip",
-                timing: "Do this first, before any vaccinations",
-                content:
-                  "Your pet must have an ISO 15-digit microchip. If your pet is already chipped, confirm it is the correct standard — older 9 or 10-digit chips are not accepted. The microchip must be implanted before the rabies vaccination, or the vaccination will not be valid for UAE entry purposes.",
-              },
-              {
-                step: "02",
-                title: "Rabies Vaccination",
-                timing: "After microchipping, from 12 weeks of age",
-                content:
-                  "Your pet must receive a rabies vaccination from a registered UK vet after the microchip is confirmed, and no earlier than 12 weeks of age. Keep the vaccination certificate — the batch number, date, manufacturer and vet details must appear on the health certificate. If your pet already has a current rabies vaccine, check it was administered after the microchip was in place; if it was not, the vaccination must be repeated. Allow at least 21 days between the vaccination and departure.",
-              },
-              {
-                step: "03",
-                title: "The Other Required Vaccinations",
-                timing: "Alongside the rabies vaccination",
-                content:
-                  "This is the step UK owners most often miss. Rabies alone is not enough. Dogs must also be vaccinated against canine distemper, infectious canine hepatitis, leptospirosis (Icterohaemorrhagiae and Canicola) and canine parvovirus — usually given as a combined DHLP shot. Cats must be vaccinated against feline panleukopenia, feline rhinotracheitis and feline calicivirus, again normally a single combined vaccination. All of these must appear on the official health certificate.",
-              },
-              {
-                step: "04",
-                title: "Parasite Treatment",
-                timing: "Within 14 days of travel",
-                content:
-                  "Your pet must receive treatment for internal and external parasites within the 14 days before export, administered and documented by a registered vet. This is a certified requirement on the UAE health certificate, not a recommendation — an undocumented treatment will hold up the paperwork.",
-              },
-              {
-                step: "05",
-                title: "UAE Import Permit (MOCCAE)",
-                timing: "Before travel",
-                content:
-                  "You must obtain an import permit from the Ministry of Climate Change and Environment (MOCCAE) before your pet arrives in Dubai. This is applied for online through the MOCCAE portal. You will need your pet's microchip number, vaccination records and your UAE visa details. The permit costs approximately AED 200 (around £43). Apply close to your travel date rather than months ahead — the permit is issued with a short validity window and must still be valid on the day your pet lands. If you are arranging the move yourself rather than through an agent, you are limited to two pets per person. Some breeds of dog cannot be imported at all — see breed restrictions below.",
-              },
-              {
-                step: "06",
-                title: "Official Health Certificate",
-                timing: "Immediately before travel",
-                content:
-                  "Your pet needs an official government health certificate issued by a vet and endorsed by the Animal and Plant Health Agency (APHA), confirming the vaccinations above, the parasite treatment, and that the animal was examined and showed no sign of disease in the 24 hours before shipping. Every document presented on arrival must be an original — photocopies are not accepted. Your vet and APHA will confirm the exact issuing window, which is short.",
-              },
-            ].map((item) => (
+            {STEPS.map((item) => (
               <div
                 key={item.step}
                 className="flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
@@ -204,56 +331,73 @@ export default function PetsGuidePage() {
                 </div>
               </div>
             ))}
+
+            <p className="text-sm leading-relaxed text-slate-600">
+              The import permit is applied for through {extLink(SRC.moccae, "MOCCAE's service directory")}. For the certificate, in England, Scotland and Wales you apply through GOV.UK&apos;s online service, and you and your vet each need a Government Gateway and Defra account. In Northern Ireland the application goes through DAERA. GOV.UK&apos;s guidance for non-EU destinations says you must {extLink(SRC.nonEu, "nominate an official vet")}, who will be sent the certificate. Not every practice has one, so ask early.
+            </p>
+          </section>
+
+          {/* How long to allow */}
+          <section className="space-y-4">
+            <h2 className="text-2xl font-bold text-[#0A1628]">How Long to Allow</h2>
+            <p className="text-slate-600 leading-relaxed">
+              We don&apos;t give a single number of weeks, because the timeline follows from the rules above.
+            </p>
+            <ul className="space-y-3 text-sm leading-relaxed text-slate-600">
+              <li>
+                <strong className="text-[#0A1628]">A pet never vaccinated against rabies</strong> cannot leave until more than 21 days after its first rabies vaccination, and cannot be vaccinated before 12 weeks of age or exported before 15 weeks. It also needs a full primary course of the other listed vaccines, which your vet will schedule.
+              </li>
+              <li>
+                <strong className="text-[#0A1628]">A pet whose rabies and other listed vaccinations were all given within the last 12 months</strong> has no waiting period on the certificate. Its timeline is set by the import permit, the official vet&apos;s availability and the cargo booking.
+              </li>
+              <li>
+                <strong className="text-[#0A1628]">The last fortnight is fixed for everyone.</strong> Both parasite treatments fall in the 14 days before shipping, the clinical examination falls within 24 hours of export, and the certificate is valid for 10 days.
+              </li>
+            </ul>
           </section>
 
           {/* Costs */}
           <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <h2 className="text-2xl font-bold text-[#0A1628]">What Does It Cost?</h2>
             <p className="text-slate-600 leading-relaxed text-sm">
-              Costs vary depending on the size of your pet, whether you use a specialist relocation company, and which airline carries the animal. Below are typical UK-to-Dubai figures.
+              There is no official price list for shipping pets to Dubai, and we have not found a primary source for the pound figures commonly quoted online, so this guide does not give any. The components are below. Ask for written, itemised quotes and compare them line by line.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-[#0A1628] text-[#0A1628]">
-                    <th className="rounded-tl-lg px-4 py-3 text-left font-semibold">Item</th>
-                    <th className="rounded-tr-lg px-4 py-3 text-left font-semibold">Approx. Cost</th>
+                    <th className="rounded-tl-lg px-4 py-3 text-left font-semibold">Cost component</th>
+                    <th className="px-4 py-3 text-left font-semibold">Who sets it</th>
+                    <th className="rounded-tr-lg px-4 py-3 text-left font-semibold">Where to get the figure</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    ["Microchip (if not already done)", "£20–£40"],
-                    ["Rabies vaccination", "£40–£80"],
-                    ["DHLP / feline combined vaccination", "Ask your vet"],
-                    ["Parasite treatment (internal & external)", "Ask your vet"],
-                    ["APHA certificate endorsement", "£30"],
-                    ["MOCCAE import permit", "~£43 (AED 200)"],
-                    ["Health certificate (vet fee)", "£60–£120"],
-                    ["Relocation specialist service fee", "£300–£800"],
-                    ["Airline cargo / freight charge", "£200–£900 (size dependent)"],
-                    ["Total (estimated)", "£800–£2,500+"],
-                  ].map(([item, cost], i) => (
+                  {COST_ROWS.map(([item, setBy, where], i) => (
                     <tr
                       key={item}
-                      className={`border-b border-slate-100 ${i % 2 === 0 ? "bg-slate-50" : "bg-white"} ${item === "Total (estimated)" ? "font-semibold text-[#0A1628]" : "text-slate-700"}`}
+                      className={`border-b border-slate-100 ${i % 2 === 0 ? "bg-slate-50" : "bg-white"} text-slate-700`}
                     >
                       <td className="px-4 py-3">{item}</td>
-                      <td className="px-4 py-3 text-[#C9A84C] font-medium">{cost}</td>
+                      <td className="px-4 py-3">{setBy}</td>
+                      <td className="px-4 py-3">{where}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <p className="text-slate-600 leading-relaxed text-sm">
+              Two things move the total more than anything else: the size of the travel crate, which drives the freight charge, and whether an agent handles the booking.
+            </p>
           </section>
 
           {/* Breed restrictions */}
           <section className="rounded-2xl border-l-4 border-red-400 bg-red-50 p-6 space-y-3">
             <h2 className="text-xl font-bold text-[#0A1628]">Breed Restrictions: Dogs</h2>
             <p className="text-sm leading-relaxed text-slate-700">
-              The UAE prohibits the import of certain dog breeds. The following are banned and will be refused entry regardless of documentation, as will any crossbreed or hybrid of them:
+              Before signing certificate 3926 for a dog, the official vet must be satisfied, after examining the animal and receiving a written declaration from the owner or agent, that it is not one of the following breeds, &ldquo;including crosses of these breeds&rdquo;. The list below is from version 8 of the certificate:
             </p>
             <ul className="text-sm text-slate-700 space-y-1">
-              {["All Pit Bull Terriers", "Staffordshire Bull Terriers (English and American)", "American Bullies", "All Mastiff breeds", "Japanese Tosa Inu", "Wolf / dog hybrids"].map((breed) => (
+              {RESTRICTED_BREEDS.map((breed) => (
                 <li key={breed} className="flex items-center gap-2">
                   <span className="text-red-500 font-bold">✕</span>
                   {breed}
@@ -261,7 +405,10 @@ export default function PetsGuidePage() {
               ))}
             </ul>
             <p className="text-sm text-slate-600">
-              A crossbreed counts. If your dog is a mixed breed that could be read as one of the above, get written confirmation from your relocation agent before you book anything — the determination is made at the border, not in advance. Separately from the import ban, some emirates apply muzzle and leash requirements to other large breeds in public places; those are local rules that vary between Dubai and Abu Dhabi, and your agent or vet can confirm what applies where you are moving.
+              Emirates SkyCargo&apos;s {extLink(SRC.skycargoLeaflet, "Emirates Pets leaflet")} likewise states that the import into Dubai of listed fighting and dangerous breeds &ldquo;or their hybrids&rdquo; is banned under UAE government regulations. The list belongs to the UAE authorities and can change, so read the version on the certificate in force when you apply.
+            </p>
+            <p className="text-sm text-slate-600">
+              The practical step for a mixed-breed dog is to raise the question with your official vet before you pay for anything else, since the vet has to be able to sign that paragraph.
             </p>
           </section>
 
@@ -269,13 +416,13 @@ export default function PetsGuidePage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-bold text-[#0A1628]">Flying Your Pet to Dubai</h2>
             <p className="text-slate-600 leading-relaxed">
-              Emirates Airlines does not carry live animals in the passenger cabin. Dogs and cats travelling from the UK to Dubai go as manifest cargo, handled by Emirates SkyCargo or a specialist pet freight company. British Airways also handles pet cargo on their London–Dubai route.
+              On Emirates, pet travel to Dubai is a cargo booking. {extLink(SRC.emiratesFaq, "Emirates states")} that animals are not permitted in the cabin of its flights, with exceptions for falcons on certain routes and guide dogs, and that &ldquo;for all itineraries ending in Dubai, animals must be transported as cargo&rdquo;. Other airlines publish their own policies, so check directly with the carrier you intend to use.
             </p>
             <p className="text-slate-600 leading-relaxed">
-              Small cats and very small dogs (under 8kg including carrier) may be able to travel in-cabin on other airlines via a connecting route, though this is complex to arrange. Most UK expats use a direct cargo service — it is the most reliable option.
+              APHA&apos;s notes say animals transported by air should travel in accordance with International Air Transport Association (IATA) standards. Emirates SkyCargo&apos;s leaflet says its team reviews and approves the cage details, with pictures, so agree the crate with the cargo desk or your agent before you buy it. Emirates SkyCargo gives a minimum age of 15 weeks for any dog or cat, which matches the certificate.
             </p>
             <p className="text-slate-600 leading-relaxed">
-              Avoid travelling in the hottest months (June–September) if possible. Dubai airport can reach 45°C on the tarmac, and many airlines suspend live animal cargo during the summer heat period. Aim for October to April.
+              The same leaflet lists snub-nosed dog and cat breeds, and their crosses, that Emirates SkyCargo does not carry &ldquo;except under specific conditions during the winter season (November to April)&rdquo;. The list includes bulldogs, pugs, boxers, Shih Tzus, and Persian and British Shorthair cats. If your pet is on it, the season decides when it can fly with that carrier.
             </p>
           </section>
 
@@ -283,14 +430,25 @@ export default function PetsGuidePage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-bold text-[#0A1628]">Once You Arrive in Dubai</h2>
             <p className="text-slate-600 leading-relaxed">
-              On arrival at Dubai International Airport, your pet will be inspected by Dubai Municipality veterinary officers. Have your original documents ready — originals, not copies: the MOCCAE import permit, health certificate, vaccination record and microchip documentation. Inspections are usually straightforward if paperwork is in order.
+              {extLink(SRC.dubaiAirports, "Dubai Airports")} lists domestic animals as a restricted category controlled by MOCCAE, and states that the necessary permits must be obtained before arrival. APHA&apos;s notes say the vaccination certificates should accompany the animal into the UAE. Send the original export health certificate, the import permit and the vaccination certificates with the animal, and keep your own copies. If you used an agent, ask in advance who handles clearance and release at the Dubai end.
             </p>
             <p className="text-slate-600 leading-relaxed">
-              Once you are settled, register your pet with Dubai Municipality. Dubai requires cats and dogs to be microchipped, vaccinated and licensed, and the licence is renewed annually. Fines apply for unlicensed dogs found in public areas. Registration fees are set by Dubai Municipality and are reviewed periodically, so check the current figure at dm.gov.ae or through a licensed vet clinic rather than budgeting from a third-party guide — the amounts quoted around the internet vary widely and most are out of date.
+              Ask about local registration. {extLink(SRC.dmVet, "Dubai Municipality's Veterinary Services Section")} is responsible for animal health in the emirate. We could not confirm the current registration requirement or any fee on the Municipality&apos;s own pages, so ask a licensed vet clinic in Dubai what applies.
             </p>
             <p className="text-slate-600 leading-relaxed">
-              Dubai has good veterinary care. Recommended practices include Dubai Kennels and Cattery (DKC), Veterinary Hospital at Dubai Hills, and the British Veterinary Clinic in Jumeirah. Pet-friendly apartments are available but confirm with your landlord before signing — some buildings prohibit animals.
+              Confirm your tenancy allows pets. Some buildings and communities do not accept animals, and it is far easier to settle before you sign than after. Our <Link href="/guides/housing" className="font-medium text-[#0A1628] underline decoration-[#C9A84C] underline-offset-2 hover:text-[#C9A84C]">renting guide</Link> covers what to look for.
             </p>
+          </section>
+
+          {/* Return leg pointer */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+            <h2 className="text-xl font-bold text-[#0A1628]">Bringing Your Pet Back to the UK</h2>
+            <p className="text-sm leading-relaxed text-slate-700">
+              The return to Great Britain runs under GOV.UK&apos;s {extLink(SRC.gbOverview, "pet travel rules")}, and it is worth reading them before you leave, while there is still time to keep the vaccination record clean. Great Britain also has its own {extLink(SRC.gbBanned, "banned types of dog")}. The full guide covers the return leg step by step.
+            </p>
+            <Link href={FULL_GUIDE} className="inline-block text-sm font-semibold text-[#C9A84C] hover:underline">
+              Read the full guide, including the return leg →
+            </Link>
           </section>
 
           {/* Sister-site cross-link — hot-climate pet health */}
@@ -302,7 +460,7 @@ export default function PetsGuidePage() {
               Keeping a temperate-climate pet healthy in the heat
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              This guide stops where the paperwork does. The harder part usually starts after arrival: a dog or cat that spent its life in the UK now has to cope with 45&deg;C summers, year-round parasites and a very different set of skin and respiratory pressures. That is not really a Dubai relocation question — it is a hot-climate pet health question.
+              This guide stops where the paperwork does. The harder part usually starts after arrival: a dog or cat that spent its life in the UK now has to cope with a far hotter climate, year-round parasites and a very different set of skin and respiratory pressures. That is not really a Dubai relocation question — it is a hot-climate pet health question.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-slate-700">
               Our sister site <strong>The Tropical Pet</strong> covers exactly that ground for expat owners in Singapore, Bangkok, Kuala Lumpur and Hong Kong. The climates are not identical to the Gulf, but the physiology is — heat load, humidity, acclimatisation timelines and heat-stress warning signs read the same whether you are in Jumeirah or Sentosa.
@@ -337,21 +495,21 @@ export default function PetsGuidePage() {
             </div>
           </section>
 
-          {/* ── AFFILIATE PARTNER SECTION ──────────────────────────────── */}
+          {/* ── RELOCATION AGENTS (plain editorial links, no affiliate relationship) ── */}
           <section className="space-y-6">
             <div className="rounded-2xl bg-[#0A1628] px-6 py-8 text-[#0A1628]">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#C9A84C]/20 px-3 py-1 text-xs font-semibold text-[#C9A84C] mb-3">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#C9A84C]" />
-                Trusted Partners
+                Relocation Agents
               </div>
               <h2 className="text-2xl font-bold">
-                Pet Relocation Specialists We Recommend
+                Using a Relocation Agent
               </h2>
               <p className="mt-2 text-slate-300 text-sm leading-relaxed">
-                Getting the paperwork right is critical — one error can delay or prevent your pet entering the UAE. These specialist companies manage the entire process for you, from the vaccination schedule and APHA endorsement to airport collection in Dubai.
+                You can do all of this yourself. Many owners choose not to, because the permit, the official vet appointment and the cargo booking each have their own time limit and have to line up. Whoever you approach, ask three questions: is the quote itemised, who is the official vet signing the certificate, and will they advise on the return leg as well as the outbound one.
               </p>
               <p className="mt-3 text-xs text-slate-400">
-                Disclosure: these are plain editorial links. We have no commercial relationship with any of the companies below and earn nothing if you use them — they are listed because we consider them genuinely reputable.
+                Disclosure: these are plain editorial links, listed for reference. We do not recommend particular firms, have no commercial relationship with any of the companies below and earn nothing if you use them.
               </p>
             </div>
 
@@ -380,7 +538,7 @@ export default function PetsGuidePage() {
                     </p>
                   </div>
                   <p className="mt-4 text-sm font-semibold text-[#C9A84C]">
-                    Get a free quote →
+                    Visit website →
                   </p>
                 </a>
               ))}
@@ -389,20 +547,24 @@ export default function PetsGuidePage() {
             <p className="text-xs text-slate-400 text-center">
               Are you a pet relocation specialist working with UK expats moving to Dubai?{" "}
               <a href="mailto:hello@dubaiexpat.co.uk" className="underline hover:text-[#0A1628]">
-                Get in touch about a partnership.
+                Get in touch.
               </a>
             </p>
           </section>
 
-          {/* Patrick's tip */}
+          {/* Official sources */}
           <section className="rounded-2xl border-l-4 border-[#C9A84C] bg-slate-50 p-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A84C]">
-              Patrick&apos;s Note
+              Official sources
             </p>
-            <p className="mt-2 leading-relaxed text-slate-700">
-              &ldquo;I moved with a Labrador. The process felt overwhelming at first but once you break it into steps it is very manageable. The one thing I wish I&apos;d known earlier: use a specialist company. The MOCCAE portal and APHA process has enough moving parts that a professional who does this daily is worth every penny. My dog was at my new apartment in DIFC the same day I arrived.&rdquo;
+            <ul className="mt-3 space-y-2 text-sm text-slate-700">
+              {OFFICIAL_SOURCES.map((s) => (
+                <li key={s.href}>{extLink(s.href, s.label)}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-slate-500">
+              UK-side rules are taken from GOV.UK and APHA documents as checked on {UPDATED_AT_LABEL}. UAE import conditions are described as they appear on UK export health certificate 3926 (version 8) and its notes for guidance; any permit fee, the permit&apos;s validity and any arrival charges are set by the UAE authorities and are not quoted here. Rules change. Confirm the current position with your official vet and with MOCCAE before you travel.
             </p>
-            <p className="mt-3 text-sm font-semibold text-[#0A1628]">— Patrick, Founding Editor</p>
           </section>
 
           {/* Related guides */}

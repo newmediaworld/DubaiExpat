@@ -137,7 +137,7 @@ export default function RemovalsPage() {
               Pets
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              Dubai allows dogs and cats, but there are specific rules you must follow. Your pet will need a microchip, a rabies vaccination, a health certificate from a UK vet (issued within 10 days of travel), and an import permit from the UAE Ministry of Climate Change. Airlines vary in their policies regarding pet transport, so check with your airline early in the planning process. Allow 6 to 8 weeks to prepare all necessary documentation and arrange proper transport. Starting early ensures you're not rushing at the last moment and that all requirements are properly met.
+              Dogs and cats can be taken from the UK to Dubai, but there are specific rules to follow. Your pet will need a microchip, a rabies vaccination and the other vaccinations listed on the UK export health certificate for the UAE, parasite treatment, the certificate itself from an official vet (it is valid for 10 days), and an import permit from the UAE Ministry of Climate Change and Environment. Airlines publish their own policies on pet transport, so check with your carrier early in the planning process. How long to allow depends on your pet&apos;s vaccination record, so check that first. Our <Link href="/articles/pet-relocation-dubai-uk-both-ways" className="underline">pet relocation guide</Link> covers the steps in both directions.
             </p>
           </section>
 
