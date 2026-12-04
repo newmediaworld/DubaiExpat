@@ -76,6 +76,13 @@ export default function ContactPage() {
             <p className="m-0 mt-2 text-sm text-slate-700">
               We aim to respond within 48 hours.
             </p>
+            <p className="m-0 mt-2 text-sm text-slate-700">
+              Sponsored articles, link placements or a referral partnership? See{' '}
+              <Link href="/advertise" className="text-[#C9A84C] hover:underline">
+                rates and rules
+              </Link>{' '}
+              first.
+            </p>
           </div>
 
           <h2>Company Details</h2>
@@ -217,6 +224,9 @@ export default function ContactPage() {
             </Link>
             <Link href="/affiliate-disclosure" className="text-slate-600 hover:text-slate-900">
               Affiliate Disclosure
+            </Link>
+            <Link href="/advertise" className="text-slate-600 hover:text-slate-900">
+              Advertise
             </Link>
           </div>
         </div>

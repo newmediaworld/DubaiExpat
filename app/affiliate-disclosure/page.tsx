@@ -37,7 +37,7 @@ export default function AffiliateDisclosure() {
           <h1 className="text-3xl font-bold tracking-tight">
             Affiliate Disclosure
           </h1>
-          <p className="text-sm text-slate-500">Last updated: 5 September 2026</p>
+          <p className="text-sm text-slate-500">Last updated: 4 December 2026</p>
 
           <h2>How We Earn Revenue</h2>
           <p>
@@ -61,6 +61,12 @@ export default function AffiliateDisclosure() {
           </p>
           <p>
             We do not recommend a product or service solely because it pays a commission.
+          </p>
+
+          <h2>Sponsored Content</h2>
+          <p>
+            We sometimes publish articles written by, or links paid for by, other businesses. Every one is labelled as sponsored on the page, and every paid link is marked <code>rel=&quot;sponsored&quot;</code>. We check sponsored articles for accuracy before publishing, they never appear inside our own comparisons or recommendations, and we do not accept paid promotions for investments, credit, insurance or health claims. Our rates and rules are on our{" "}
+            <Link href="/advertise" className="text-[#C9A84C] underline">advertise page</Link>.
           </p>
 
           <h2>Our Affiliate Partners</h2>
@@ -99,6 +105,7 @@ export default function AffiliateDisclosure() {
               <Link href="/terms" className="hover:text-slate-700">Terms</Link>
               <Link href="/cookies" className="hover:text-slate-700">Cookies</Link>
               <Link href="/affiliate-disclosure" className="hover:text-slate-700">Disclosure</Link>
+              <Link href="/advertise" className="hover:text-slate-700">Advertise</Link>
             </div>
           </div>
         </footer>

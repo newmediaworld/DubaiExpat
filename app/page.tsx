@@ -678,6 +678,7 @@ export default function Home() {
               <Link href="/terms" className="hover:text-slate-700">Terms</Link>
               <Link href="/cookies" className="hover:text-slate-700">Cookies</Link>
               <Link href="/affiliate-disclosure" className="hover:text-slate-700">Disclosure</Link>
+              <Link href="/advertise" className="hover:text-slate-700">Advertise</Link>
             </div>
           </div>
           <p className="mt-2 text-center text-[11px] text-slate-400">
