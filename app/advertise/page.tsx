@@ -8,7 +8,7 @@ const TITLE = "Advertise and Partner with Dubai Expat";
 const DESCRIPTION =
   "Sponsored articles, link placements and referral partnerships on Dubai Expat, the guide for UK expats moving to the UAE. Rates, rules and how to get in touch.";
 const URL_ABS = "https://www.dubaiexpat.co.uk/advertise";
-const UPDATED = "4 December 2026";
+const UPDATED = "7 December 2026";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -20,15 +20,21 @@ export const metadata: Metadata = pageMetadata({
 const RATES = [
   {
     name: "Link placement",
-    price: "USD 100",
+    price: "USD 60",
     detail:
-      "One link added to a relevant sentence in an existing article, labelled as sponsored. Stays live for at least 12 months.",
+      "One link added to a relevant sentence in an existing article, labelled as sponsored. Stays live for as long as the page exists, and at least 12 months.",
+  },
+  {
+    name: "Link on a top page",
+    price: "USD 90",
+    detail:
+      "The same, on one of our most-read guides: moving pets to Dubai, British schools, the Emirates ID guide, HSBC UAE, or Dubai vs Abu Dhabi for families.",
   },
   {
     name: "Sponsored article",
-    price: "USD 250",
+    price: "USD 150",
     detail:
-      "An article you write for our readers, up to 1,200 words with up to two links to your site. We edit it and check its facts before it goes live. Labelled as sponsored and kept live for at least 12 months.",
+      "An article you write for our readers, 800 to 1,200 words with up to two links to your site. We edit it and check its facts before it goes live. Labelled as sponsored and kept live for at least 12 months.",
   },
 ];
 
@@ -62,7 +68,7 @@ export default function AdvertisePage() {
           </p>
 
           <h2>Rates</h2>
-          <div className="not-prose my-6 grid gap-4 sm:grid-cols-2">
+          <div className="not-prose my-6 grid gap-4 sm:grid-cols-3">
             {RATES.map((r) => (
               <div key={r.name} className="rounded-lg border border-slate-200 bg-white p-5">
                 <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{r.name}</p>
@@ -72,8 +78,10 @@ export default function AdvertisePage() {
             ))}
           </div>
           <p>
-            Prices are one-off. We invoice from NewMediaWorld Pte. Ltd., and payment is due before
-            anything is published.
+            Prices are one-off, and three or more placements are 15% off. We invoice from
+            NewMediaWorld Pte. Ltd. and payment is due before anything is published. Paid placements go
+            live within 3 to 5 working days of payment and include one round of edits. If we decline a
+            piece before it is published, we refund in full.
           </p>
 
           <h2>Referral and affiliate partnerships</h2>
@@ -92,7 +100,7 @@ export default function AdvertisePage() {
             <li>
               Every paid article or link is labelled as sponsored on the page, and every paid link is
               marked <code>rel=&quot;sponsored&quot;</code>. We do not sell unlabelled links, and we do
-              not exchange links.
+              not exchange links. Link text should read naturally: no keyword-stuffed anchors.
             </li>
             <li>
               It has to be useful to someone moving from the UK to the UAE. Factual claims need a
