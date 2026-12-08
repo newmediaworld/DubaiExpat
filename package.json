@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build.mjs",
     "start": "next start",
     "lint": "eslint",
     "prebuild": "node scripts/write-build-info.mjs || true && node scripts/check-public-app-conflicts.mjs",

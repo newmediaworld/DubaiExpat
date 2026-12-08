@@ -22,6 +22,11 @@ import { join } from "path";
 // (never regenerated until next deploy). Hourly is a balanced default.
 export const revalidate = 3600;
 
+// Explicitly static: the sitemap is computed from the file tree at build time.
+// Required for the Cloudflare static export (scripts/build.mjs); on Vercel it
+// was already prerendered as static, so this changes nothing there.
+export const dynamic = "force-static";
+
 const BASE = "https://www.dubaiexpat.co.uk";
 const APP_DIR = join(process.cwd(), "app");
 const ARTICLES_DIR = join(process.cwd(), "content", "articles");

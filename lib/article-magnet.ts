@@ -16,13 +16,13 @@
  * article is offered the pension guide rather than a generic relocation checklist.
  * Relevance is the whole difference between a 1% and a 5% capture rate.
  *
- * Adding a new magnet: add it to `app/api/subscribe/magnets.ts` first (that is the
+ * Adding a new magnet: add it to `lib/api/magnets.ts` first (that is the
  * delivery config), then map categories to it here. A category with no entry falls
  * back to the relocation checklist, which suits any newly-arrived reader.
  */
 
 export type ArticleMagnet = {
-  /** Magnet slug — MUST exist as a key in app/api/subscribe/magnets.ts */
+  /** Magnet slug — MUST exist as a key in lib/api/magnets.ts */
   firstMagnet: string;
   /** Brevo GUIDE_TOPIC attribute, used for segmentation in campaigns */
   guideTopic: string;
