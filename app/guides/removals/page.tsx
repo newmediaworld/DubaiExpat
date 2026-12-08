@@ -4,6 +4,8 @@ import SchemaJsonLd from "@/components/SchemaJsonLd";
 import RelatedGuides from "@/components/RelatedGuides";
 import { pageMetadata } from "@/lib/metadata";
 const SCHEMA_URL = "https://www.dubaiexpat.co.uk/guides/removals";
+const INCOGNI_REMOVALS =
+  "https://deal.incogni.io/aff_c?offer_id=2&aff_id=2544&source=dx&aff_sub=guide-removals-leaving-uk";
 const BREADCRUMBS = [
   { name: "Home", url: "https://www.dubaiexpat.co.uk/" },
   { name: "Guides", url: "https://www.dubaiexpat.co.uk/#categories" },
@@ -147,6 +149,18 @@ export default function RemovalsPage() {
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
               Book your removal company 6 to 8 weeks before your move date to ensure availability and allow time for planning and preparation. An important timing consideration is that your sea freight shipment needs to arrive after you do, because you'll need your UAE residence visa to clear customs properly. If your shipment arrives before you're in the country, it can sit in customs incurring storage fees and creating complications. If there's a significant gap between your arrival and your visa being fully processed, consider storing items in the UK for 4 to 6 weeks to time the arrival correctly. This advance planning prevents unnecessary customs costs and delays.
+            </p>
+          </section>
+
+          <section className="mb-12">
+            <h2 style={{ color: "#0A1628" }} className="text-3xl font-bold mb-4">
+              Before You Go: Your Old Address Doesn&apos;t Move With You
+            </h2>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              A Royal Mail redirection catches your post for a while, but your old address and phone number stay on the marketing and people-search lists that data brokers trade. That is what keeps junk mail arriving at your old address and spam calls reaching your UK mobile long after you&apos;ve left. <a href={INCOGNI_REMOVALS} target="_blank" rel="noopener noreferrer sponsored" className="font-semibold underline hover:text-[#C9A84C]" style={{ color: "#0A1628" }}>Incogni</a> is a paid service that sends data-removal requests to brokers on your behalf and resubmits them periodically, so it&apos;s worth setting up in the weeks before you leave, alongside the post redirection.
+            </p>
+            <p className="text-xs text-slate-500">
+              Affiliate link: if you sign up through it, Dubai Expat may earn a commission at no extra cost to you. See our <Link href="/affiliate-disclosure" className="underline">disclosure</Link>.
             </p>
           </section>
 
