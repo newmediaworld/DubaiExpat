@@ -319,7 +319,7 @@ export async function handleSubscribe(
             // fetcher avoids the 301 redirect — belt and braces.
             attachment: [
               {
-                url: `https://dubaiexpat.co.uk${magnet.pdfPath}`,
+                url: `https://www.dubaiexpat.co.uk${magnet.pdfPath}`,
                 name: `${magnet.pdfPath.split("/").pop()}`,
               },
             ],
