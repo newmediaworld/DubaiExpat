@@ -27,6 +27,7 @@ export default function VisaResidencyGuide() {
         title="Dubai Visa for UK Expats 2026: Golden vs Green vs Work Visa"
         description="Which Dubai visa should a UK expat apply for in 2026? Golden (10 years), Green (5 years), employment, freelance and retirement compared on cost and salary."
         url={SCHEMA_URL}
+        dateModified="2026-12-17"
         breadcrumbs={BREADCRUMBS}
       />
       <div className="bg-white px-4 sm:px-8">
@@ -205,31 +206,35 @@ export default function VisaResidencyGuide() {
             </p>
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>
-                The Golden Visa represents the UAE's flagship long-term residency
-                offering. Valid for 10 years and renewable indefinitely, it's designed
-                to attract high-net-worth individuals, exceptional talent, and strategic
-                investors who want extended residency stability without the constraints
-                of employment-based sponsorship.
+                The Golden Visa is the UAE's long-term residence permit. It is valid for
+                10 years, can be extended if you still meet the conditions, and does not
+                need an employer to sponsor it.
               </p>
               <p>
-                There are several pathways to the Golden Visa, and you need to qualify
-                through just one of them. Property investors can qualify by purchasing
-                property worth AED 2 million or more. Senior professionals and executives
-                earning a monthly salary of AED 30,000 or above can apply directly.
-                Entrepreneurs and business owners can qualify based on their business
-                assets and financial performance. PhD holders and exceptional university
-                students are automatically eligible. The visa is also available to
-                specialized talent in various fields — artists, athletes, researchers, and
-                other categories defined by the authorities.
+                There are several pathways, and you need to qualify through just one of
+                them. Property investors need UAE property worth AED 2 million or more.
+                Skilled professionals need a monthly salary of at least AED 30,000, a
+                bachelor's degree and a role at occupational level one or two in the UAE
+                classification. Entrepreneurs, scientists, healthcare specialists, artists
+                and athletes generally need a nomination or recommendation from the
+                relevant authority. Recent graduates need a degree from a top-100 university
+                and a GPA of at least 3.5 or its equivalent.
               </p>
               <p>
-                What makes the Golden Visa particularly attractive is that it requires no
-                employer sponsorship. You have complete freedom to work for whoever you
-                want, change careers, or even remain unemployed without visa implications.
-                The cost is AED 3,800 to AED 7,500 (approximately £800 to £1,600) depending
-                on the specific category. For those who qualify, it's widely considered the
-                most prestigious and flexible long-term residency option available in the
-                Gulf region.
+                Check what keeps the permit valid. On the salary route, the Dubai immigration
+                authority (GDRFA) states that the permit will be cancelled if your salary
+                falls below AED 30,000 or your contract is cancelled. On the property and
+                deposit routes, you must keep the investment for the full ten years. Dubai
+                Land Department lists total fees of AED 9,884.75 for the property route;
+                other categories have a different fee structure. Our{" "}
+                <Link
+                  href="/articles/dubai-golden-visa-pathways-uk-expats-2026"
+                  className="text-[#c8102e] underline hover:text-[#0A1628]"
+                >
+                  Golden Visa pathways article
+                </Link>{" "}
+                sets out each route. Checked against ICP, GDRFA and Dubai Land Department on
+                17 December 2026.
               </p>
             </div>
           </div>
@@ -562,7 +567,7 @@ export default function VisaResidencyGuide() {
                       Duration
                     </th>
                     <th className="text-left py-3 px-4 font-semibold" style={{ color: "#0A1628" }}>
-                      Cost (GBP)
+                      Cost
                     </th>
                   </tr>
                 </thead>
@@ -580,7 +585,7 @@ export default function VisaResidencyGuide() {
                   <tr className="border-b" style={{ borderColor: "#E5E7EB" }}>
                     <td className="py-3 px-4">Golden Visa</td>
                     <td className="py-3 px-4">10 years (renewable)</td>
-                    <td className="py-3 px-4">£800–£1,600</td>
+                    <td className="py-3 px-4">AED 9,884.75 (Dubai property route)</td>
                   </tr>
                   <tr className="border-b" style={{ borderColor: "#E5E7EB" }}>
                     <td className="py-3 px-4">Freelancer Visa</td>

@@ -116,11 +116,11 @@ export const VISA_EMAIL_DETAILS: Record<
 > = {
   golden: {
     summary:
-      "The Golden Visa gives you 10-year residency with no employer sponsor needed. You can live, work, and study in the UAE with the freedom to enter and exit as you please. Your family can be sponsored under the same visa.",
+      "The Golden Visa gives you 10-year residency with no employer sponsor needed. You can live, work, and study in the UAE with the freedom to enter and exit as you please. You can sponsor your family. If you qualify on salary, the permit depends on keeping a UAE contract at AED 30,000 a month or more.",
     nextSteps: [
-      "Gather qualification certificates (attested by your home country + UAE embassy)",
-      "Prepare proof of income or property ownership",
-      "Apply through ICP or GDRFA — processing takes 2\u20134 weeks",
+      "For the salary route, get your degree recognised by the UAE Ministry of Education",
+      "Prepare proof of income (six months of salary transfers) or property ownership",
+      "Apply through GDRFA or ICP, or Dubai Land Department for the property route",
       "Speak to a visa specialist for document attestation guidance",
     ],
   },
